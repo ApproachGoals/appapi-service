@@ -1,0 +1,19 @@
+#version: "3.8"
+
+services:
+  appapi-service:
+    build: .
+    container_name: iot-appapi-service
+    restart: always
+    ports:
+      - "8090:8090"
+    volumes:
+      - ./config:/etc/config:ro
+      - ./logs:/app/logs
+    networks:
+      - swc-shared
+
+networks:
+  swc-shared:
+    external: true
+    name: swc-shared
