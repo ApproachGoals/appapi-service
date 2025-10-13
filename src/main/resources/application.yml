@@ -11,10 +11,21 @@ spring:
 eureka:
   client:
     service-url:
-      defaultZone: ${eureka.defaultzone:http://eureka-server:8761/eureka/}
+      defaultZone: ${eureka.defaultzone:http://eureka-server:8761/eureka/:http://localhost:8761/eureka}
     register-with-eureka: true
     fetch-registry: true
   instance:
     prefer-ip-address: true
     lease-renewal-interval-in-seconds: 10
     lease-expiration-duration-in-seconds: 30
+feign:
+  client:
+    config:
+      default:
+        loggerLevel: full
+  hystrix:
+    enabled: false
+logging:
+  level:
+    com.swc.appapi_service.config.JwtAuthClient: DEBUG
+    org.springframework.cloud.openfeign: DEBUG
